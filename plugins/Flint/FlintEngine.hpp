@@ -3,7 +3,7 @@
 // state-variable filter (Zavalishin) with a soft-limited integrator for bounded self-oscillation,
 // tanh input saturation, a peak envelope follower with level-dependent (dB) modulation depth,
 // and per-sample one-pole parameter smoothing. No third-party product code, assets or
-// disassembly were used. License: MITNC-1.0 (see LICENSE).
+// disassembly were used. License: MIT (see LICENSE).
 
 #pragma once
 #include <cmath>

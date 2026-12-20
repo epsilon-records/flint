@@ -1,4 +1,4 @@
-// Flint — hover tips and the in-plugin help pages. License: MITNC-1.0.
+// Flint — hover tips and the in-plugin help pages. License: MIT.
 #pragma once
 #include "FlintEngine.hpp"
 

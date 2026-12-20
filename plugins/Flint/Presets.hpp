@@ -1,4 +1,4 @@
-// Factory presets (each lists only what it changes from the engine defaults). License: MITNC-1.0.
+// Factory presets (each lists only what it changes from the engine defaults). License: MIT.
 // Engine defaults: low pass at 1 kHz, peak 30%, envelope follower off (speed 50%), gains 0 dB.
 #pragma once
 #include "FlintEngine.hpp"
