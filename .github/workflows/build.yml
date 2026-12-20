@@ -77,7 +77,7 @@ jobs:
           cp -R bin/*.vst3 bin/*.component bin/*.clap dist/macos-universal/ 2>/dev/null || true
           [ -e bin/Flint.vst ] && cp -R bin/Flint.vst dist/macos-universal/
           cp docs/Flint-Manual.html dist/macos-universal/
-          cd dist && ditto -c -k --keepParent macos-universal Flint-macos-universal.zip
+          python3 .github/archive.py Flint macos-universal
       - uses: actions/upload-artifact@v4
         with:
           name: Flint-macos-universal
@@ -96,7 +96,7 @@ jobs:
       - run: make -C plugins/Flint -j3 WINDOWS=true CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
       - run: |
           mkdir -p dist/windows-x64 && cp -R bin/Flint.vst3 bin/Flint.clap bin/Flint-vst.dll docs/Flint-Manual.html dist/windows-x64/
-          cd dist && zip -r Flint-windows-x64.zip windows-x64
+          python3 .github/archive.py Flint windows-x64
       - uses: actions/upload-artifact@v4
         with:
           name: Flint-windows-x64
@@ -115,7 +115,7 @@ jobs:
       - run: make -C plugins/Flint -j3
       - run: |
           mkdir -p dist/linux-x64 && cp -R bin/Flint.vst3 bin/Flint.clap bin/Flint-vst.so docs/Flint-Manual.html dist/linux-x64/
-          cd dist && zip -r Flint-linux-x64.zip linux-x64
+          python3 .github/archive.py Flint linux-x64
       - uses: actions/upload-artifact@v4
         with:
           name: Flint-linux-x64
