@@ -76,6 +76,9 @@ public:
     }
     void reset() { for (auto& f : flt) f.reset(); env = 0; efOct = 0; efNorm = 0; snap(); }
 
+    // a NaN or infinite sample would stay in the filters, delays and followers for good, so a bad sample becomes silence
+    static inline float cleanIn(float x) { return std::fabs(x) < 1e6f ? x : 0.f; }
+
     void process(const float* inL, const float* inR, float* outL, float* outR, uint32_t n) {
         const float tOct = std::log2(clampf(p[kFreq], 10.f, 22000.f));
         const float tPeak = clampf(p[kPeak], 0.f, 1.f), tResp = p[kResponse] > 0.5f ? 1.f : 0.f;
@@ -87,7 +90,7 @@ public:
         const float da = 1.f - std::exp(-1.f / (0.0002f * fs)), dr = 1.f - std::exp(-1.f / (0.012f * fs));
 
         for (uint32_t i = 0; i < n; ++i) {
-            const float xl = inL[i], xr = inR[i];
+            const float xl = cleanIn(inL[i]), xr = cleanIn(inR[i]);
             sOct += (tOct - sOct) * smooth; sPeak += (tPeak - sPeak) * smooth; sResp += (tResp - sResp) * smooth;
             sLevel += (tLevel - sLevel) * smooth; sIn += (tIn - sIn) * smooth; sOut += (tOut - sOut) * smooth;
 

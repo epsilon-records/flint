@@ -8,3 +8,4 @@ tests/features
 tests/fuzz
 tests/presets
 tests/bench
+tests/recovery
