@@ -1,0 +1,14 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "detected-claude-my5w605o",
+    "model": "claude",
+    "promptCount": 0,
+    "promptTextWithheld": true,
+    "durationMs": 1531,
+    "linesAdded": 688,
+    "linesRemoved": 95,
+    "originUrl": "https://getorigin.io/sessions/detected-claude-my5w605o",
+    "timestamp": "2026-12-27T13:36:10.788Z"
+  }
+}
